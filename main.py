@@ -2,32 +2,37 @@ import requests
 from bs4 import BeautifulSoup
 import pandas as pd
 
+
 def scrape_vagas(url, termo_busca):
-    response = requests.get(url)
-    soup = BeautifulSoup(response.content, 'html.parser')
+    response = requests.get(url, timeout=15)
+    soup = BeautifulSoup(response.content, "html.parser")
 
     vagas = []
-    # Exemplo: Adaptar seletores CSS para o site alvo
-    # Este é um exemplo genérico, precisaria ser ajustado para um site real de vagas
-    for vaga_div in soup.find_all('div', class_='job-listing'): # Substituir 'job-listing' pelo seletor real
-        titulo = vaga_div.find('h2', class_='job-title').text.strip() if vaga_div.find('h2', class_='job-title') else 'N/A'
-        empresa = vaga_div.find('span', class_='company-name').text.strip() if vaga_div.find('span', class_='company-name') else 'N/A'
-        localizacao = vaga_div.find('span', class_='location').text.strip() if vaga_div.find('span', class_='location') else 'N/A'
-        link = vaga_div.find('a', class_='job-link')['href'] if vaga_div.find('a', class_='job-link') else 'N/A'
+    for vaga_div in soup.find_all("div", class_="job-listing"):
+        titulo_tag = vaga_div.find("h2", class_="job-title")
+        empresa_tag = vaga_div.find("span", class_="company-name")
+        localizacao_tag = vaga_div.find("span", class_="location")
+        link_tag = vaga_div.find("a", class_="job-link")
 
-        if termo_busca.lower() in titulo.lower() or termo_busca.lower() in empresa.lower():
+        titulo = titulo_tag.get_text(strip=True) if titulo_tag else "N/A"
+        empresa = empresa_tag.get_text(strip=True) if empresa_tag else "N/A"
+        localizacao = localizacao_tag.get_text(strip=True) if localizacao_tag else "N/A"
+        link = link_tag.get("href", "N/A") if link_tag else "N/A"
+
+        termo = termo_busca.lower()
+        if termo in titulo.lower() or termo in empresa.lower():
             vagas.append({
-                'Titulo': titulo,
-                'Empresa': empresa,
-                'Localizacao': localizacao,
-                'Link': link
+                "Titulo": titulo,
+                "Empresa": empresa,
+                "Localizacao": localizacao,
+                "Link": link,
             })
+
     return pd.DataFrame(vagas)
 
+
 if __name__ == "__main__":
-    # Exemplo de uso (URL e termo de busca fictícios)
-    # Em um cenário real, você precisaria de URLs de sites de vagas específicos
-    url_exemplo = "https://www.example.com/jobs" # Substituir por uma URL real
+    url_exemplo = "https://www.example.com/jobs"
     termo = "Python"
 
     print(f"Buscando vagas de '{termo}' em {url_exemplo}...")
