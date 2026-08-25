@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+  <title id="title">Demonstração do Web Scraper de Vagas</title>
+  <desc id="desc">Execução real do script main.py no terminal e mensagem de resultado.</desc>
+  <rect width="1200" height="520" rx="18" fill="#0d1117"/>
+  <rect width="1200" height="52" rx="18" fill="#161b22"/>
+  <circle cx="28" cy="26" r="8" fill="#ff5f56"/><circle cx="54" cy="26" r="8" fill="#ffbd2e"/><circle cx="80" cy="26" r="8" fill="#27c93f"/>
+  <text x="600" y="32" text-anchor="middle" fill="#8b949e" font-family="Arial, sans-serif" font-size="18">web-scraper-vagas — Terminal</text>
+  <text x="48" y="112" fill="#79c0ff" font-family="monospace" font-size="24">$ python3 main.py</text>
+  <text x="48" y="168" fill="#c9d1d9" font-family="monospace" font-size="22">Buscando vagas de 'Python' em</text>
+  <text x="48" y="204" fill="#a5d6ff" font-family="monospace" font-size="22">https://www.example.com/jobs...</text>
+  <text x="48" y="276" fill="#7ee787" font-family="monospace" font-size="22">Nenhuma vaga encontrada para o termo especificado.</text>
+  <text x="48" y="348" fill="#8b949e" font-family="monospace" font-size="20"># O script filtra o HTML e exporta resultados válidos para CSV.</text>
+  <text x="48" y="388" fill="#8b949e" font-family="monospace" font-size="20"># Adapte a URL e os seletores CSS para uma fonte real.</text>
+  <rect x="48" y="438" width="14" height="26" fill="#58a6ff"/>
+</svg>
