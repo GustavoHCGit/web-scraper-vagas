@@ -25,7 +25,7 @@ Siga os passos abaixo para configurar e executar o web scraper localmente:
 
     ```bash
     git clone <URL_DO_REPOSITORIO>
-    cd web_scraper_vagas
+    cd web-scraper-vagas
     ```
 
 2.  **Crie e ative um ambiente virtual** (recomendado):
